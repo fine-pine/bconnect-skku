@@ -97,6 +97,122 @@ paths:
           description: OK
 
   # =====================
+  # Coworker Endpoints
+  # =====================
+  /api/v1/coworkers:
+    get:
+      operationId: getCoworkers
+      tags: [Coworkers]
+      summary: 동료 목록 조회
+      parameters:
+        - name: profileId
+          in: query
+          required: true
+          description: 프로필 ID
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Coworker'
+
+  /api/v1/coworkers/{coworkerId}:
+    delete:
+      operationId: deleteCoworker
+      tags: [Coworkers]
+      summary: 동료 삭제
+      parameters:
+        - name: coworkerId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+
+  # =====================
+  # CoworkerRequest Endpoints
+  # =====================
+  /api/v1/coworker-requests:
+    post:
+      operationId: createCoworkerRequest
+      tags: [CoworkerRequests]
+      summary: 동료요청 생성
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCoworkerRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: integer
+                format: int64
+        '400':
+          description: |
+            - `C001` 유효하지 않은 입력값입니다
+
+  /api/v1/coworker-requests/{id}:
+    delete:
+      operationId: cancelCoworkerRequest
+      tags: [CoworkerRequests]
+      summary: 동료요청 취소
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+
+  /api/v1/coworker-requests/{id}/accept:
+    post:
+      operationId: acceptCoworkerRequest
+      tags: [CoworkerRequests]
+      summary: 동료요청 수락
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+
+  /api/v1/coworker-requests/{id}/deny:
+    post:
+      operationId: denyCoworkerRequest
+      tags: [CoworkerRequests]
+      summary: 동료요청 거절
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+
+  # =====================
   # Profile Endpoints
   # =====================
   /api/v1/profiles:
@@ -746,6 +862,53 @@ components:
         end:
           type: string
           format: date
+
+    # =====================
+    # Coworker Schemas
+    # =====================
+    Coworker:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        minId:
+          type: integer
+          format: int64
+          example: 1
+        maxId:
+          type: integer
+          format: int64
+          example: 2
+
+    # =====================
+    # CoworkerRequest Schemas
+    # =====================
+    CoworkerRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        fromId:
+          type: integer
+          format: int64
+          example: 1
+        toId:
+          type: integer
+          format: int64
+          example: 2
+
+    CreateCoworkerRequest:
+      type: object
+      required: [toId]
+      properties:
+        toId:
+          type: integer
+          format: int64
+          example: 1
 
     # =====================
     # Profile Schemas
